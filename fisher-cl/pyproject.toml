@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fisher-cl"
+version = "0.1.0"
+description = "One bounded-rank whitened Fisher operator for continual learning and forgetting, with the baselines it is tested against."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    # torch is intentionally NOT version-pinned: install the build that matches
+    # your CPU/CUDA first, then `pip install -e .`. CPU-only is fine -- the whole
+    # package (including the synthetic benchmark and tests) runs on CPU.
+    "torch>=2.1",
+]
+
+[project.optional-dependencies]
+# Only needed for the real image benchmarks; the synthetic stream needs nothing.
+vision = ["torchvision>=0.16"]
+
+[tool.setuptools.packages.find]
+include = ["fisher_cl*"]
